@@ -1,9 +1,12 @@
 The Logback Extensions project provides community supported extensions to the [Logback](http://logback.qos.ch) logging framework.
 
-Check out the current [[Extensions List]].
-
 Have a question?  Use the [Mailing Lists](http://logback.qos.ch/mailinglist.html).
 
-Want to add an extension or build the project? Developer Information:
+Want to add an extension or build the project? See the [[Developer]] documentation.
 
-* [[Building]]
+## Extensions List
+
+Click the extension name to jump to its respective documentation:
+
+- **[[jackson]]**: enables the [Jackson](http://jackson.codehaus.org) JSON processor for rendering JSON-formatted log messages.
+- **[[JSON]]**: enables JSON-formatted log messages.
