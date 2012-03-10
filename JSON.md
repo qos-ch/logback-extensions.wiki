@@ -63,4 +63,4 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
   </tr>
 </table>
 2. Configure `logback.xml`
-TBD
+Example TBD
