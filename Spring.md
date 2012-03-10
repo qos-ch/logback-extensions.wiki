@@ -20,10 +20,10 @@ This extension effectively enables similar features as [Spring's Log4J Support](
     <td><code>logback-ext-spring-<em>version</em>.jar</code></td>
     <td><pre>
 &lt;dependency&gt;
-    &lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
-    &lt;artifactId&gt;logback-ext-spring&lt;/artifactId&gt;
-    &lt;version&gt;<em>version</em>&lt;/version&gt;
-    &lt;scope>runtime&lt;/scope&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;logback-ext-spring&lt;/artifactId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;</pre></td>
     <td>logback-ext-spring is compiled against Spring 3.1.1 or later.</td>
   </tr>
