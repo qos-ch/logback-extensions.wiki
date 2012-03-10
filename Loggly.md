@@ -47,7 +47,7 @@ If this is not suitable, you can configure the pattern directly on the appender:
 
 ### JSON Messages
 
-Loggly has some powerful search/indexing features when JSON messages are sent.  To enable JSON messages:
+Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-way-to-impressive/) when you send it JSON.  To enable JSON messages:
 
     <configuration>
         <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
