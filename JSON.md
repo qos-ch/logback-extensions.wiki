@@ -1,4 +1,4 @@
-The Logback JSON extension is organized in 2 modules:
+The Logback JSON extension is organized as 2 modules:
 
 - `logback-ext-json-core`: Provides base classes needed for handling any type of logging event.
 - `logback-ext-json-classic`: Provides classes for formatting standard Logback [ILoggingEvent](http://logback.qos.ch/apidocs/ch/qos/logback/classic/spi/ILoggingEvent.html) events.
