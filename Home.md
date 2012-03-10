@@ -2,7 +2,7 @@ The Logback Extensions project provides community supported extensions to the [L
 
 Have a question?  Use the [Mailing Lists](http://logback.qos.ch/mailinglist.html).
 
-Want to add an extension or build the project? See the [Developer](Developers) documentation.
+Want to add an extension or build the project? See the [Developer](wiki/Developers) documentation.
 
 ## Extensions List
 
