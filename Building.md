@@ -49,4 +49,4 @@ If you would like to build and deploy Logback Extensions to your own public repo
     </pre>
 5. Save and exit the file.
 
-Now when you run `mvn deploy` at the root of the project, the build will deploy the artifacts to the repositories you specified.
+Now when you run `mvn deploy -Prelease` at the root of the project, the build will deploy the artifacts to the repositories you specified.
