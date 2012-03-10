@@ -1,0 +1,91 @@
+The Spring extension easily enables Logback to be used with [Spring](http://www.springframework.org) applications.
+
+This extension allows you to:
+
+- Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
+- Intialize Logback via a `web.xml` ServletContextListener or Servlet for Spring-based web applications.
+
+This extension effectively enables similar features as [Spring's Log4J Support](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/overview.html#d0e831), but for Logback.
+
+## Usage
+
+1. Add the following .jars to your application's classpath (this assumes you already have your respective Spring .jars added):
+<table>
+  <tr>
+    <th>Jar</th>
+    <th>Maven or Ant+Ivy</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td><code>logback-ext-spring-<em>version</em>.jar</code></td>
+    <td><pre>
+&lt;dependency&gt;
+    &lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &lt;artifactId&gt;logback-ext-spring&lt;/artifactId&gt;
+    &lt;version&gt;<em>version</em>&lt;/version&gt;
+    &lt;scope>runtime&lt;/scope&gt;
+&lt;/dependency&gt;</pre></td>
+    <td>logback-ext-spring is compiled against Spring 3.1.1 or later.</td>
+  </tr>
+</table>
+
+### Spring Configuration
+
+If you want to configure Logback components (Appenders, Layouts, etc) in `applicationContext.xml` instead of `logback.xml` to take advantage of the many Spring configuration features (PropertyPlaceholderConfigurer, Spring environment profiles, etc), you can follow the following steps.
+
+**_NOTE: This feature leverages static memory to allow Logback access to the Spring ApplicationContext.  As such, it can only be used when there is only a single Logback-enabled Spring application per JVM._**
+
+Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
+
+    <configuration>
+        <appender name="consoleAppender" class="com.katasoft.cinder.spring.logback.DelegatingLogbackAppender"/>
+        <root level="WARN">
+            <appender-ref ref="logbackAppender"/>
+        </root>
+        <logger name="foo" level="INFO"/>
+    </configuration>
+
+Add the following bean to `applicationContext.xml`:
+
+    <beans ...>
+        ...
+        <bean class="ch.qos.logback.ext.spring.ApplicationContextHolder"/>
+        ...
+    </beans>
+
+For each `<appender .../>` defined in `logback.xml`, ensure you have an identically named `Appender` bean defined in `applicationContext.xml`.  Continuing the example above:
+
+    <beans ...>
+        ...
+        <bean id="consoleAppender" class="ch.qos.logback.core.ConsoleAppender" init-method="start" destroy-method="stop">
+            <property name="context" value="#{ T(org.slf4j.LoggerFactory).getILoggerFactory() }"/>
+            <property name="encoder">
+                <bean class="ch.qos.logback.classic.encoder.PatternLayoutEncoder" init-method="start" destroy-method="stop">
+                    <property name="context" value="#{ T(org.slf4j.LoggerFactory).getILoggerFactory() }"/>
+                    <property name="pattern" value="%date %-5level [%thread] %logger{36} %m%n"/>
+                </bean>
+            </property>
+        </bean>
+        ...
+    </beans>
+
+Notice that the bean id `consoleAppender` is the same as the appender name in `logback.xml`.
+
+**WARNING: Ensure that you set the `init-method` and `destroy-method` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately!**
+
+### web.xml
+
+If using Spring in a web application, you can add the following servlet context listener declaration to `web.xml`:
+
+    <listener>
+        <listener-class>com.katasoft.cinder.spring.logback.LogbackConfigListener</listener-class>
+    </listener>
+
+This will start up the Logback environment and shut it down in sync with your web application's lifecycle.
+
+If you want to specify the `logback.xml` config file in a location other than the default (root of the classpath), you can specify its location using a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) in a `logbackConfigLocation` servlet context param in `web.xml`:
+
+    <context-param>
+        <param-name>logbackConfigLocation</param-name>
+        <param-value>SPRING_RESOURCE_URL_HERE</param-value>
+    </context-param>
