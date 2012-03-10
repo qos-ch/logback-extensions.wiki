@@ -20,11 +20,9 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
   <tr>
     <th>Jar</th>
     <th>Maven or Ant+Ivy</th>
-    <th>Notes</th>
   </tr>
   <tr>
     <td><code>logback-ext-json-core-<em>version</em>.jar</code></td>
-    <td></td>
     <td>Not necessary.  Pulled automatically by other dependencies below.</td>
   </tr>
   <tr>
@@ -37,7 +35,6 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope&gt;runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
-    <td></td>
   </tr>
   <tr>
     <td><code>logback-ext-jackson-<em>version</em>.jar</code></td>
@@ -49,10 +46,9 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
-  <td></td>
   </tr>
   <tr>
-    <td>A Jackson implementation .jar of your choice</td>
+    <td>A Jackson implementation .jar of your choice<b><sup>1</sup></b></td>
     <td><pre>
 &lt;dependency&gt;
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;org.codehaus.jackson&lt;/groupId&gt;
@@ -61,8 +57,8 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
-    <td>Logback Extensions compiles against Jackson 1.9.5 or later, but should work with most earlier Jackson versions.</td>
   </tr>
 </table>
+<b><sup>1</sup></b> Logback Extensions compiles against Jackson 1.9.5 or later, but should work with most earlier Jackson versions.
 2. Configure `logback.xml`
 Example TBD
