@@ -9,4 +9,4 @@ Want to add an extension or build the project? See the [Developer](Developers) d
 Click the extension name to jump to its respective documentation:
 
 - **[[jackson]]**: enables the [Jackson](http://jackson.codehaus.org) JSON processor for rendering JSON-formatted log messages.
-- **[[JSON]]**: enables JSON-formatted log messages.
+- **[[json]]**: enables JSON-formatted log messages.
