@@ -9,5 +9,5 @@ Want to add an extension or build the project? See the [Developer](wiki/Develope
 Click the extension name to jump to its respective documentation:
 
 - **[[jackson]]**: enables the [Jackson](http://jackson.codehaus.org) JSON processor for rendering JSON-formatted log messages.
-- **[[json]]**: enables JSON-formatted log messages.
-- **[[spring]]**: enables Logback in Spring applications
+- **[[json]]**: enables [JSON](http://www.json.org)-formatted log messages.
+- **[[spring]]**: enables Logback in [Spring](http://www.springframework.org) applications
