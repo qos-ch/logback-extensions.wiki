@@ -5,4 +5,4 @@ The Logback Extensions project provides community supported extensions to the [L
 Current extensions, alphabetically ordered:
 
 - **jackson**: enables the [Jackson](http://jackson.codehaus.org) JSON processor for rendering JSON-formatted log messages. Depends on 'json'.
-- **json**: enables JSON-formatted log messages.
+- **[JSON](json)**: enables JSON-formatted log messages.
