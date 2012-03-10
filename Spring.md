@@ -1,4 +1,4 @@
-The Spring extension easily enables Logback to be used with [Spring](http://www.springframework.org) applications.
+The Logback Spring extension easily enables Logback to be used with [Spring](http://www.springframework.org) applications.
 
 This extension allows you to:
 
