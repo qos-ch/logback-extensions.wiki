@@ -29,10 +29,10 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     <td><code>logback-ext-json-classic-<em>version</em>.jar</code></td>
     <td><pre>
 &lt;dependency&gt;
-    &lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
-    &lt;artifactId>logback-ext-json-classic&lt;/artifactId&gt;
-    &lt;version&gt;<em>version</em>&lt;/version&gt;
-    &lt;scope>runtime&lt;/scope&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;logback-ext-json-classic&lt;/artifactId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope&gt;runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
     <td></td>
@@ -41,10 +41,10 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     <td><code>logback-ext-jackson-<em>version</em>.jar</code></td>
     <td><pre>
 &lt;dependency&gt;
-    &lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
-    &lt;artifactId&gt;logback-ext-jackson&lt;/artifactId&gt;
-    &lt;version&gt;<em>version</em>&lt;/version&gt;
-    &lt;scope>runtime&lt;/scope&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;logback-ext-jackson&lt;/artifactId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
   <td></td>
@@ -53,10 +53,10 @@ The `logback-ext-jackson` module is currently the only out-of-the-box JSON Proce
     <td>A Jackson implementation .jar of your choice</td>
     <td><pre>
 &lt;dependency&gt;
-    &lt;groupId&gt;org.codehaus.jackson&lt;/groupId&gt;
-    &lt;artifactId&gt;jackson-mapper-asl&lt;/artifactId&gt;
-    &lt;version&gt;<em>Jackson Version</em>&lt;/version&gt;
-    &lt;scope>runtime&lt;/scope&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;org.codehaus.jackson&lt;/groupId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;jackson-mapper-asl&lt;/artifactId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>Jackson Version</em>&lt;/version&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;
 </pre></td>
     <td>Logback Extensions compiles against Jackson 1.9.5 or later, but should work with most earlier Jackson versions.</td>
