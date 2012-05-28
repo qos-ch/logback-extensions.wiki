@@ -1,11 +1,9 @@
-The Logback Spring extension easily enables Logback to be used with [Spring](http://www.springframework.org) applications.
+The Logback Spring extension easily enables Logback to be used with [Spring](http://www.springframework.org) applications.  This extension effectively enables similar features as [Spring's Log4J Support](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/overview.html#d0e831), but for Logback.
 
 This extension allows you to:
 
 - Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
 - Intialize Logback via a `web.xml` ServletContextListener or Servlet for Spring-based web applications.
-
-This extension effectively enables similar features as [Spring's Log4J Support](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/overview.html#d0e831), but for Logback.
 
 ## Usage
 
