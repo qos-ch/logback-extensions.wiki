@@ -38,7 +38,7 @@ If you want to configure Logback components (Appenders, Layouts, etc) in `applic
 Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
 
     <configuration>
-        <appender name="consoleAppender" class="com.katasoft.cinder.spring.logback.DelegatingLogbackAppender"/>
+        <appender name="consoleAppender" class="ch.qos.logback.ext.spring.DelegatingLogbackAppender"/>
         <root level="WARN">
             <appender-ref ref="logbackAppender"/>
         </root>
