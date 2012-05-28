@@ -2,8 +2,9 @@ The Logback Spring extension easily enables Logback to be used with [Spring](htt
 
 This extension allows you to:
 
-- Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
 - Intialize Logback via a `web.xml` ServletContextListener or Servlet for Spring-based web applications.
+- Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
+
 
 ## Usage
 
