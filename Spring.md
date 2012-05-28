@@ -78,7 +78,7 @@ Notice that the bean id `consoleAppender` is the same as the appender name in `l
 If using Spring in a web application, you can add the following servlet context listener declaration to `web.xml`:
 
     <listener>
-        <listener-class>com.katasoft.cinder.spring.logback.LogbackConfigListener</listener-class>
+        <listener-class>ch.qos.logback.ext.spring.web.LogbackConfigListener</listener-class>
     </listener>
 
 This will start up the Logback environment and shut it down in sync with your web application's lifecycle.
