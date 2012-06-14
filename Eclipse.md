@@ -88,8 +88,8 @@ jars.compile.order = .
 	
 <table>
 	<tr>
-		<th>Eclispe Status</th>
-		<th>Logback Level</th>
+		<th><a href="http://logback.qos.ch/apidocs/ch/qos/logback/classic/Level.html">Logback Level</a></th>
+		<th><a href="http://help.eclipse.org/indigo/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fcore%2Fruntime%2FStatus.html">Eclipse Status</a></th>
 	</tr>
 	
 	<tr><td>Level.TRACE</td><td>Status.CANCEL</td></tr>
