@@ -1,12 +1,12 @@
 The logback Eclipse extension enables Eclipse [RCP applications/plugins](http://www.vogella.com/articles/EclipsePlugIn/article.html) to use logback to display messages in [Eclipse's Error Log](http://help.eclipse.org/ganymede/index.jsp?topic=/org.eclipse.pde.doc.user/guide/tools/views/error_log.htm). 
 
-<b><font color='red'>The documentation below is a placeholder for an upcoming Eclipse plugin (not yet available) that wraps the [`EclipseLogAppender`](https://github.com/qos-ch/logback-extensions/blob/master/eclipse/src/main/java/ch/qos/logback/ext/EclipseLogAppender.java). The details regarding the plugin are subject to change. However, the `EclipseLogAppender` can still be included directly in your RCP projects. </font></b>
+<b><font color='red'>The documentation below is a placeholder for an upcoming Eclipse plugin (not yet available) that wraps the [`EclipseLogAppender`](https://github.com/qos-ch/logback-extensions/blob/master/eclipse/src/main/java/ch/qos/logback/ext/eclipse/EclipseLogAppender.java). The details regarding the plugin are subject to change. However, the `EclipseLogAppender` can still be included directly in your RCP projects. </font></b>
 
 ## Install
 
 Currently, this plugin has only been tested on Eclipse Indigo (Version: Indigo Service Release 2, Build id: 20120216-1857). The plugin might have to be recompiled for earlier versions of Eclipse.
 
-Eclipse update site:
+**Eclipse update site:** TBD
 
 ## Usage
 
@@ -124,6 +124,7 @@ The JAR is built using Maven. This has been tested with Maven 2, but Maven 3 sho
 
 ## Creating Eclipse Update Site
 
+TBD
 
 ## Sample Project
 	
