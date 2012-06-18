@@ -19,13 +19,10 @@ and create a new file, namely _$TOMCAT_HOME/conf/logback-access.xml_ with follow
 
 <pre>
 &lt;configuration>
-
   &lt;appender name="MONGO" class="ch.qos.logback.ext.mongodb.MongoDBAccessEventAppender">
      &lt;uri>mongodb://test:test@localhost/local.logs&lt;/uri>
   &lt;/appender>
-
   &lt;appender-ref ref="MONGO" />
-
 &lt;/configuration>
 </pre>
 
