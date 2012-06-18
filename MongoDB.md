@@ -12,5 +12,5 @@ To configure Tomcat in order to use LogbackValve, add the following lines to the
 namely $TOMCAT_HOME/conf/server.xml:
 
 <pre>
-<Valve className="ch.qos.logback.access.tomcat.LogbackValve"/>
+&lt;Valve className="ch.qos.logback.access.tomcat.LogbackValve"/>
 </pre>
