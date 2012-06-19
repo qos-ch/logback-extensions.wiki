@@ -3,8 +3,7 @@ The Logback MongoDB extension enables Logback to post messages to [MongoDB](http
 ## Usage (Tomcat)
 
 To use logback-access with Tomcat and MongoDB,
-place the files _logback-core-1.0.6.jar_, _logback-access-1.0.6.jar_, _logback-ext-mongodb-0.1.0.jar_ and
-_mongo-java-driver-2.7.3.jar_ under _$TOMCAT_HOME/lib/_ directory,
+place the files _logback-core-1.0.6.jar_, _logback-access-1.0.6.jar_, _logback-ext-mongodb-core-0.1.0.jar_, _logback-ext-mongodb-access-0.1.0.jar_ and _mongo-java-driver-2.7.3.jar_ under _$TOMCAT_HOME/lib/_ directory,
 where _$TOMCAT_HOME_ is the folder where you have installed Tomcat.
 Please see also original [logback-access configuration instructions](http://logback.qos.ch/access.html#configuration).
 
