@@ -56,7 +56,7 @@ Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppen
     <configuration>
         <appender name="consoleAppender" class="ch.qos.logback.ext.spring.DelegatingLogbackAppender"/>
         <root level="WARN">
-            <appender-ref ref="logbackAppender"/>
+            <appender-ref ref="consoleAppender"/>
         </root>
         <logger name="foo" level="INFO"/>
     </configuration>
