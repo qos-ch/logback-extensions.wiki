@@ -64,7 +64,7 @@ Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-wa
 
 #### JsonFormatter
 
-As you can see, we've chosen to use the out-of-the-box [[Jackson]] JSON Processor in the above example.  You may provide your own JsonFormatter implementation if you do not want to use Jackson.  A `JsonFormatter` _must_ be specified to direct which processor should be used at runtime since the JDK does not provide one by default.
+As you can see, we've chosen to use the [Jackson](https://github.com/qos-ch/logback-contrib/wiki/Jackson) JSON Processor (from `logback-contrib`) in the above example.  You may provide your own JsonFormatter implementation if you do not want to use Jackson.  A `JsonFormatter` _must_ be specified to direct which processor should be used at runtime since the JDK does not provide one by default.
 
 #### Timestamp Formatting
 
