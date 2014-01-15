@@ -12,7 +12,7 @@ Add the following .jar to your application's classpath:
     <td><code>logback-ext-loggly-<em>version</em>.jar</code></td>
     <td><pre>
 &lt;dependency&gt;
-    &lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &lt;groupId&gt;org.logback-extensions&lt;/groupId&gt;
     &lt;artifactId&gt;logback-ext-loggly&lt;/artifactId&gt;
     &lt;version&gt;<em>version</em>&lt;/version&gt;
     &lt;scope>runtime&lt;/scope&gt;
