@@ -52,8 +52,8 @@ Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-wa
     <configuration>
         <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
             <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-            <layout class="ch.qos.logback.ext.json.classic.JsonLayout">
-                <jsonFormatter class="ch.qos.logback.ext.jackson.JacksonJsonFormatter">
+            <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+                <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
                     <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
                     <prettyPrint>false</prettyPrint>
                 </jsonFormatter>
@@ -75,8 +75,8 @@ Example config normalizing timestamps to UTC time:
     <configuration>
         <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
             <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-            <layout class="ch.qos.logback.ext.json.classic.JsonLayout">
-                <jsonFormatter class="ch.qos.logback.ext.jackson.JacksonJsonFormatter">
+            <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+                <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
                     <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
                     <prettyPrint>false</prettyPrint>
                 </jsonFormatter>
