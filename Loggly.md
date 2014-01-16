@@ -62,6 +62,35 @@ Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-wa
         ...
     </configuration>
 
+You will also need to add the following jars to your applications classpath:
+
+<table>
+  <tr>
+    <th>Jar</th>
+    <th>Maven or Ant+Ivy</th>
+  </tr>
+  <tr>
+    <td><code>logback-json-classic-<em>version</em>.jar</code></td>
+    <td><pre>
+&lt;dependency&gt;
+    &lt;groupId&gt;ch.qos.logback.contrib&lt;/groupId&gt;
+    &lt;artifactId&gt;logback-json-classic&lt;/artifactId&gt;
+    &lt;version&gt;<em>version</em>&lt;/version&gt;
+    &lt;scope>runtime&lt;/scope&gt;
+&lt;/dependency&gt;</pre></td>
+  </tr>
+  <tr>
+    <td><code>logback-jackson-<em>version</em>.jar</code></td>
+    <td><pre>
+&lt;dependency&gt;
+    &lt;groupId&gt;ch.qos.logback.contrib&lt;/groupId&gt;
+    &lt;artifactId&gt;logback-jackson&lt;/artifactId&gt;
+    &lt;version&gt;<em>version</em>&lt;/version&gt;
+    &lt;scope>runtime&lt;/scope&gt;
+&lt;/dependency&gt;</pre></td>
+  </tr>
+</table>
+
 #### JsonFormatter
 
 As you can see, we've chosen to use the [Jackson](https://github.com/qos-ch/logback-contrib/wiki/Jackson) JSON Processor (from `logback-contrib`) in the above example.  You may provide your own JsonFormatter implementation if you do not want to use Jackson.  A `JsonFormatter` _must_ be specified to direct which processor should be used at runtime since the JDK does not provide one by default.
