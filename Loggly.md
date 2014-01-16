@@ -62,7 +62,7 @@ Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-wa
         ...
     </configuration>
 
-You will also need to add the following jars to your applications classpath:
+You will also need to add the following jars to your application's classpath:
 
 <table>
   <tr>
