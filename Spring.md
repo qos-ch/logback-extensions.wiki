@@ -19,12 +19,15 @@ This extension allows you to:
     <td><code>logback-ext-spring-<em>version</em>.jar</code></td>
     <td><pre>
 &lt;dependency&gt;
-    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;ch.qos.logback.extensions&lt;/groupId&gt;
+    &nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;org.logback-extensions&lt;/groupId&gt;
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;logback-ext-spring&lt;/artifactId&gt;
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;</pre></td>
-    <td>logback-ext-spring is compiled against Spring 3.1.1 or later.</td>
+    <td>logback-ext-spring is compiled against Spring 3.1.1 or later.<br />
+    Current version: 0.0.1
+
+</td>
   </tr>
 </table>
 
