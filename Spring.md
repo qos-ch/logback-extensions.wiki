@@ -25,7 +25,7 @@ This extension allows you to:
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;scope>runtime&lt;/scope&gt;
 &lt;/dependency&gt;</pre></td>
     <td>logback-ext-spring is compiled against Spring 3.1.1 or later.<br />
-    Current version: 0.0.1
+    Current version: 0.1.1
 
 </td>
   </tr>
