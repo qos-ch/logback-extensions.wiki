@@ -115,3 +115,87 @@ Example config normalizing timestamps to UTC time:
         </appender>
         ...
     </configuration>
+
+### Batched Mode
+**Note:** Loggly's Syslog API is much more scalable than the HTTP API which should mostly be used in low-volume or non-production systems. The HTTP API can be very convenient to workaround firewalls
+
+If the LogglyBatchAppender saturates and discards log messages, the following warning message is appended to both Loggly and Java's System.err: `$date - OutputStream is full, discard previous logs`.
+
+#### Configuration settings
+<table>
+<tr>
+<th>Property Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inputKey</td>
+<td>String</td>
+<td>Loggly input key. Either `inputKey` or `endpointUrl` is required. Sample: `12345678-90ab-cdef-1234-567890abcdef`</td>
+</tr>
+<tr>
+<td>endpointUrl</td>
+<td>String</td>
+<td>Loggly HTTP API endpoint URL. Either `inputKey` or `endpointUrl` is required. 
+Sample: `https://logs.loggly.com/inputs/12345678-90ab-cdef-1234-567890abcdef`</td>
+</tr>
+<tr>
+<td>pattern</td>
+<td>String</td>
+<td>Pattern used for Loggly log messages. Default value is:
+`%d{"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",UTC} %-5level [%thread] %logger: %m%n`.</td>
+</tr>
+<tr>
+<td>proxyHost</td>
+<td>String</td>
+<td>hostname of a proxy server. If blank, no proxy is used.</td>
+</tr>
+<tr>
+<td>proxyPort</td>
+<td>int</td>
+<td>port of a proxy server. Must be a valid int but is ignored if `proxyHost` is blank or null.</td>
+</tr>
+<tr>
+<td>jmxMonitoring</td>
+<td>boolean</td>
+<td>Enable registration of a monitoring MBean named
+`ch.qos.logback:type=LogglyBatchAppender,name=LogglyBatchAppender@#hashcode#`. Default: `true`.</td>
+</tr>
+<tr>
+<td>maxNumberOfBuckets</td>
+<td>int</td>
+<td>Max number of buckets of in the byte buffer. Default value: `8`.</td>
+</tr>
+<tr>
+<td>maxBucketSizeInKilobytes</td>
+<td>int</td>
+<td>Max size of each bucket. Default value: `1024` Kilobytes (1Mo).</td>
+</tr>
+<tr>
+<td>flushIntervalInSeconds</td>
+<td>int</td>
+<td>Interval of the buffer flush to Loggly API. Default value: `3`.</td>
+</tr>
+</table>
+
+#### Performance Notes
+* The Default configuration consumes up to 8 buffers of 1024 Kilobytes (1Mo) each which seemed very reasonable even for small JVMs.
+* If logs are discarded, try first to shorten the `flushIntervalInSeconds` parameter to `2` or even `1` so that the buffers are flushed before they are filled.
+
+#### Configuration Sample
+    <configuration scan="true" scanPeriod="30 seconds" debug="true">
+      <if condition='isDefined("logback.loggly.inputKey")'>
+        <then>
+          <appender name="loggly" class="ch.qos.logback.ext.loggly.LogglyBatchAppender">
+            <inputKey>${logback.loggly.inputKey}</inputKey>
+            <pattern>%d{yyyy/MM/dd HH:mm:ss,SSS} [${HOSTNAME}] [%thread] %-5level %logger{36} - %m %throwable{5}%n</pattern>
+            <proxyHost>${logback.loggly.proxy.host:-}</proxyHost>
+            <proxyPort>${logback.loggly.proxy.port:-8080}</proxyPort>
+            <debug>${logback.loggly.debug:-false}</debug>
+          </appender>
+          <root level="WARN">
+            <appender-ref ref="loggly"/>
+          </root>
+        </then>
+      </if>
+    </configuration>
