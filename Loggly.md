@@ -136,7 +136,7 @@ If the LogglyBatchAppender saturates and discards log messages, the following wa
 <tr>
 <td>endpointUrl</td>
 <td>String</td>
-<td>Loggly HTTP API endpoint URL. Either `inputKey` or `endpointUrl` is required. 
+<td>Loggly HTTP API endpoint URL. Either `inputKey` or `endpointUrl` is required. By specifying endpointUrl, the user has the option of turning HTTPS on or off for debugging purposes. Otherwise, the plugin will default to sending logs via HTTPS.  
 Sample: `https://logs.loggly.com/inputs/12345678-90ab-cdef-1234-567890abcdef`</td>
 </tr>
 <tr>
