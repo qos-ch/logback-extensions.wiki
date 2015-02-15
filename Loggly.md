@@ -24,12 +24,14 @@ Add the following .jar to your application's classpath:
 
 Simple `logback.xml` configuration:
 
-    <configuration>
-        <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-            <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-        </appender>
-        ...
-    </configuration>
+```xml
+<configuration>
+    <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
+        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+    </appender>
+    ...
+</configuration>
+```
 
 By default the Loggly Appender uses a PatternLayout to control log event formatting.  The default pattern normalizes timestamps to UTC time, which is usually best for clustered environments that process requests from around the world.  The default pattern is:
 
@@ -37,30 +39,34 @@ By default the Loggly Appender uses a PatternLayout to control log event formatt
 
 If this is not suitable, you can configure the pattern directly on the appender:
 
-    <configuration>
-        <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-            <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-            <pattern>%date %-5level [%thread] %logger{36} %m%n</pattern>
-        </appender>
-        ...
-    </configuration>
+```xml
+<configuration>
+    <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
+        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <pattern>%date %-5level [%thread] %logger{36} %m%n</pattern>
+    </appender>
+    ...
+</configuration>
+```
 
 ### JSON Messages
 
 Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-way-to-impressive/) when you send it JSON.  To enable JSON messages:
 
-    <configuration>
-        <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-            <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-            <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
-                <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
-                    <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
-                    <prettyPrint>false</prettyPrint>
-                </jsonFormatter>
-            </layout>
-        </appender>
-        ...
-    </configuration>
+```xml
+<configuration>
+    <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
+        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+            <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
+                <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
+                <prettyPrint>false</prettyPrint>
+            </jsonFormatter>
+        </layout>
+    </appender>
+    ...
+</configuration>
+```
 
 You will also need to add the following jars to your application's classpath:
 
@@ -101,20 +107,22 @@ By default the `JsonLayout` will **_NOT_** format the log event's timestamp.  It
 
 Example config normalizing timestamps to UTC time:
 
-    <configuration>
-        <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-            <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
-            <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
-                <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
-                    <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
-                    <prettyPrint>false</prettyPrint>
-                </jsonFormatter>
-                <timestampFormat>yyyy-MM-dd'T'HH:mm:ss.SSS'Z'</timestampFormat>
-                <timestampFormatTimezoneId>UTC</timestampFormatTimezoneId>
-            </layout>
-        </appender>
-        ...
-    </configuration>
+```xml
+<configuration>
+    <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
+        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+            <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
+                <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
+                <prettyPrint>false</prettyPrint>
+            </jsonFormatter>
+            <timestampFormat>yyyy-MM-dd'T'HH:mm:ss.SSS'Z'</timestampFormat>
+            <timestampFormatTimezoneId>UTC</timestampFormatTimezoneId>
+        </layout>
+    </appender>
+    ...
+</configuration>
+```
 
 ### Batched Mode
 **Note:** Loggly's Syslog API is much more scalable than the HTTP API which should mostly be used in low-volume or non-production systems. The HTTP API can be very convenient to workaround firewalls
@@ -183,19 +191,21 @@ Sample: `https://logs.loggly.com/inputs/12345678-90ab-cdef-1234-567890abcdef`</t
 * If logs are discarded, try first to shorten the `flushIntervalInSeconds` parameter to `2` or even `1` so that the buffers are flushed before they are filled.
 
 #### Configuration Sample
-    <configuration scan="true" scanPeriod="30 seconds" debug="true">
-      <if condition='isDefined("logback.loggly.inputKey")'>
-        <then>
-          <appender name="loggly" class="ch.qos.logback.ext.loggly.LogglyBatchAppender">
-            <inputKey>${logback.loggly.inputKey}</inputKey>
-            <pattern>%d{yyyy/MM/dd HH:mm:ss,SSS} [${HOSTNAME}] [%thread] %-5level %logger{36} - %m %throwable{5}%n</pattern>
-            <proxyHost>${logback.loggly.proxy.host:-}</proxyHost>
-            <proxyPort>${logback.loggly.proxy.port:-8080}</proxyPort>
-            <debug>${logback.loggly.debug:-false}</debug>
-          </appender>
-          <root level="WARN">
-            <appender-ref ref="loggly"/>
-          </root>
-        </then>
-      </if>
-    </configuration>
+```xml
+<configuration scan="true" scanPeriod="30 seconds" debug="true">
+  <if condition='isDefined("logback.loggly.inputKey")'>
+    <then>
+      <appender name="loggly" class="ch.qos.logback.ext.loggly.LogglyBatchAppender">
+        <inputKey>${logback.loggly.inputKey}</inputKey>
+        <pattern>%d{yyyy/MM/dd HH:mm:ss,SSS} [${HOSTNAME}] [%thread] %-5level %logger{36} - %m %throwable{5}%n</pattern>
+        <proxyHost>${logback.loggly.proxy.host:-}</proxyHost>
+        <proxyPort>${logback.loggly.proxy.port:-8080}</proxyPort>
+        <debug>${logback.loggly.debug:-false}</debug>
+      </appender>
+      <root level="WARN">
+        <appender-ref ref="loggly"/>
+      </root>
+    </then>
+  </if>
+</configuration>
+```
