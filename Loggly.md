@@ -1,5 +1,7 @@
 The Logback Loggly extension enables Logback to post messages to [Loggly](http://www.loggly.com), a cloud logging service.
 
+Check out Loggly's [Java Logback logging documentation](https://www.loggly.com/docs/java-logback/) to learn more.
+
 ## Usage
 
 Add the following .jar to your application's classpath:
