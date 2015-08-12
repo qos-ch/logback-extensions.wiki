@@ -29,7 +29,7 @@ Simple `logback.xml` configuration:
 ```xml
 <configuration>
     <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <endpointUrl>https://logs-01.loggly.com/bulk/TOKEN/tag/TAGS</endpointUrl>
     </appender>
     ...
 </configuration>
@@ -44,7 +44,7 @@ If this is not suitable, you can configure the pattern directly on the appender:
 ```xml
 <configuration>
     <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <endpointUrl>https://logs-01.loggly.com/bulk/TOKEN/tag/TAGS</endpointUrl>
         <pattern>%date %-5level [%thread] %logger{36} %m%n</pattern>
     </appender>
     ...
@@ -58,7 +58,7 @@ Loggly enables some [powerful features](http://loggly.com/blog/2011/06/on-the-wa
 ```xml
 <configuration>
     <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <endpointUrl>https://logs-01.loggly.com/bulk/TOKEN/tag/TAGS</endpointUrl>
         <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
             <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
                 <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
@@ -112,7 +112,7 @@ Example config normalizing timestamps to UTC time:
 ```xml
 <configuration>
     <appender name="logglyAppender" class="ch.qos.logback.ext.loggly.LogglyAppender">
-        <inputKey>YOUR_LOGGLY_INPUT_KEY_HERE</inputKey>
+        <endpointUrl>https://logs-01.loggly.com/bulk/TOKEN/tag/TAGS</endpointUrl>
         <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
             <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
                 <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
