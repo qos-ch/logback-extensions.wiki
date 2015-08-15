@@ -28,11 +28,11 @@ The last two features can help avoid having to configure Logback components prog
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
 &lt;/dependency&gt;</pre></td>
     <td>logback-ext-spring is compiled against Spring 3.1.1 or later.<br />
-    Current version: 0.1.2
-
-</td>
+    Current version: 0.1.2</td>
   </tr>
 </table>
+
+For redirecting java.util.logging, you will need to add `jul-to-slf4j`. For redirecting Commons Logging, add `jcl-over-slf4j`.
 
 ### Starting Logback
 
@@ -56,6 +56,11 @@ If you want to specify the `logback.xml` config file in a location other than th
 #### Stand-alone Application
 
 If `logback.xml` is in one of its standard locations, nothing needs to be done. To specify its location programmatically, call `LogbackConfigurer.initLogging(String location)` before starting Spring. The parameter is a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) and can use [system property](https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html) placeholders.
+
+To redirect java.util.logging to Logback (provided you have `jul-to-slf4j` in the classpath), execute the following before creating the Spring context:
+
+    SLF4JBridgeHandler.removeHandlersForRootLogger();
+    SLF4JBridgeHandler.install();
 
 ### Spring Configuration
 
