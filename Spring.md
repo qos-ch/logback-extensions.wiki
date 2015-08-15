@@ -2,9 +2,12 @@ The Logback Spring extension easily enables Logback to be used with [Spring](htt
 
 This extension allows you to:
 
-- Intialize Logback via a `web.xml` ServletContextListener or Servlet for Spring-based web applications.
 - Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
+- Begin receiving log messages before Spring and the servlet starts, and store them in memory until the Appenders are configured.
+- Specify the location of logback.xml with more flexibility.
+- Specify the location of log files inside logback.xml using paths relative to the WAR directory.
 
+The last two features can help avoid having to configure Logback components programmatically.
 
 ## Usage
 
@@ -66,6 +69,8 @@ Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppen
 
     </configuration>
 
+The `DelegatingLogbackAppender` stores log messages until the Spring context is created and the real appender is configured. The DelegatingLogbackAppender exposes a single property, `cacheMode`, with three settings: `on`, `off`, `soft`. The default is `on`. `Off` disables storing logs. `Soft` uses SoftReferences to allow stored log messages to be garbage collected if memory pressure necessitates it.
+
 #### Using `applicationContext.xml`
 
 Add the following bean to `applicationContext.xml`:
@@ -112,22 +117,19 @@ The above xml configuration is equivalent to the following configuration class:
     public class LogbackConfig 
     {
           static public @Bean
-          ApplicationContextHolder
-        applicationContextHolder() {
+        ApplicationContextHolder applicationContextHolder() {
 
                 return new ApplicationContextHolder ();
             }
 
           static public @Bean
-          LoggerContext
-        loggerContext() {
+        LoggerContext loggerContext() {
 
                 return (LoggerContext) LoggerFactory.getILoggerFactory();
             }
 
           static public @Bean (initMethod = "start", destroyMethod = "stop")
-          ConsoleAppender 
-        consoleAppender (LoggerContext ctx) {
+        ConsoleAppender consoleAppender (LoggerContext ctx) {
 
                 return new ConsoleAppender() {{
                     setContext (ctx);
