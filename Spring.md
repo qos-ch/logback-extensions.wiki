@@ -38,16 +38,15 @@ If using Spring in a web application, you can add the following servlet context 
         <listener-class>ch.qos.logback.ext.spring.web.LogbackConfigListener</listener-class>
     </listener>
 
-This will start up the Logback environment and shut it down in sync with your web application's lifecycle. See the LogbackConfigListener and WebLogbackConfigurer javadoc for details.
+This will start up the Logback environment and shut it down in sync with your web application's lifecycle. This listener should be registered before ContextLoaderListener in web.xml, when using custom Logback initialization. For Servlet 2.2 containers and Servlet 2.3 ones that do not initialize listeners before servlets, use LogbackConfigServlet. See the LogbackConfigListener and WebLogbackConfigurer javadoc for details.
 
-This listener should be registered before ContextLoaderListener in web.xml, when using custom Logback initialization. For Servlet 2.2 containers and Servlet 2.3 ones that do not initialize listeners before servlets, use LogbackConfigServlet.
-
-If you want to specify the `logback.xml` config file in a location other than the default (root of the classpath), you can specify its location using a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) in a `logbackConfigLocation` servlet context param in `web.xml`:
+If you want to specify the `logback.xml` config file in a location other than the default (root of the classpath), you can specify its location using a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) with [system property](https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html) placeholders in a `logbackConfigLocation` servlet context param in `web.xml`:
 
     <context-param>
         <param-name>logbackConfigLocation</param-name>
-        <param-value>SPRING_RESOURCE_URL_HERE</param-value>
+        <param-value>classpath:logback-${os.name}.xml</param-value>
     </context-param>
+
 
 ### Spring Configuration
 
