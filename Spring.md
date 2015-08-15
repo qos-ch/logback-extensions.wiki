@@ -51,17 +51,21 @@ If you want to specify the `logback.xml` config file in a location other than th
 
 If you want to configure Logback components (Appenders, Layouts, etc) in `applicationContext.xml` instead of `logback.xml` to take advantage of the many Spring configuration features (PropertyPlaceholderConfigurer, Spring environment profiles, etc), you can follow the following steps.
 
-**_NOTE: This feature leverages static memory to allow Logback access to the Spring ApplicationContext.  As such, it can only be used when there is only a single Logback-enabled Spring application per JVM._**
+**_NOTE: This feature leverages static memory to allow Logback access to the Spring ApplicationContext.  As such, it can only be used when there is only a single Logback-enabled Spring application per ClassLoader._**
 
 Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
 
     <configuration>
+
         <appender name="consoleAppender" class="ch.qos.logback.ext.spring.DelegatingLogbackAppender"/>
-        <root level="WARN">
+
+        <root level="INFO">
             <appender-ref ref="consoleAppender"/>
         </root>
-        <logger name="foo" level="INFO"/>
+
     </configuration>
+
+#### Using `applicationContext.xml`
 
 Add the following bean to `applicationContext.xml`:
 
@@ -90,3 +94,50 @@ For each `<appender .../>` defined in `logback.xml`, ensure you have an identica
 Notice that the bean id `consoleAppender` is the same as the appender name in `logback.xml`.
 
 **WARNING: Ensure that you set the `init-method` and `destroy-method` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately!**
+
+#### Using Spring Java config
+
+The above xml configuration is equivalent to the following configuration class:
+
+    import ch.qos.logback.classic.LoggerContext;
+    import ch.qos.logback.classic.encoder.PatternLayoutEncoder;
+    import ch.qos.logback.core.ConsoleAppender;
+    import ch.qos.logback.ext.spring.ApplicationContextHolder;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.context.annotation.Bean;
+    import org.springframework.context.annotation.Configuration;
+
+    @Configuration
+    public class LogbackConfig 
+    {
+          static public @Bean
+          ApplicationContextHolder
+        applicationContextHolder() {
+
+                return new ApplicationContextHolder ();
+            }
+
+          static public @Bean
+          LoggerContext
+        loggerContext() {
+
+                return (LoggerContext) LoggerFactory.getILoggerFactory();
+            }
+
+          static public @Bean (initMethod = "start", destroyMethod = "stop")
+          ConsoleAppender 
+        consoleAppender (LoggerContext ctx) {
+
+                return new ConsoleAppender() {{
+                    setContext (ctx);
+                    setEncoder (new PatternLayoutEncoder() {{
+                        setContext (ctx);
+                        setPattern ("%date %-5level [%thread] %logger{36} %m%n");
+                    }});
+                }};
+            }
+    }
+
+Note that the method `consoleAppender` has the same name as the appender defined in `logback.xml`.
+
+**WARNING: Ensure that you set the `initMethod` and `destroyMethod` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately!**
