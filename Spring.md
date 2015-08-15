@@ -4,6 +4,7 @@ This extension allows you to:
 
 - Configure Logback components (Appenders, Layouts, etc) within Spring configuration (e.g. `applicationContext.xml` and Spring Java config).
 - Begin receiving log messages before Spring and the servlet starts, and store them in memory until the Appenders are configured.
+- Use SLF4J's java.util.logging bridge.
 - Specify the location of logback.xml with more flexibility.
 - Specify the location of log files inside logback.xml using paths relative to the WAR directory.
 
