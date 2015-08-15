@@ -34,9 +34,11 @@ The last two features can help avoid having to configure Logback components prog
   </tr>
 </table>
 
-### web.xml
+### Starting Logback
 
-If using Spring in a web application, you can add the following servlet context listener declaration to `web.xml`:
+#### Web Application
+
+If using Spring in a web application, add the following servlet context listener declaration to `web.xml`:
 
     <listener>
         <listener-class>ch.qos.logback.ext.spring.web.LogbackConfigListener</listener-class>
@@ -48,15 +50,18 @@ If you want to specify the `logback.xml` config file in a location other than th
 
     <context-param>
         <param-name>logbackConfigLocation</param-name>
-        <param-value>classpath:logback-${os.name}.xml</param-value>
+        <param-value>/WEB-INF/logback-${os.name}.xml</param-value>
     </context-param>
 
+#### Stand-alone Application
+
+If `logback.xml` is in one of its standard locations, nothing needs to be done. To specify its location programmatically, call `LogbackConfigurer.initLogging(String location)` before starting Spring. The parameter is a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) and can use [system property](https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html) placeholders.
 
 ### Spring Configuration
 
 If you want to configure Logback components (Appenders, Layouts, etc) in `applicationContext.xml` instead of `logback.xml` to take advantage of the many Spring configuration features (PropertyPlaceholderConfigurer, Spring environment profiles, etc), you can follow the following steps.
 
-Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
+Define a `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
 
     <configuration>
 
