@@ -55,8 +55,6 @@ If you want to specify the `logback.xml` config file in a location other than th
 
 If you want to configure Logback components (Appenders, Layouts, etc) in `applicationContext.xml` instead of `logback.xml` to take advantage of the many Spring configuration features (PropertyPlaceholderConfigurer, Spring environment profiles, etc), you can follow the following steps.
 
-**_NOTE: This feature leverages static memory to allow Logback access to the Spring ApplicationContext.  As such, it can only be used when there is only a single Logback-enabled Spring application per ClassLoader._**
-
 Define a minimal `logback.xml` file defining one or more `DelegatingLogbackAppender` elements.  For example:
 
     <configuration>
