@@ -34,7 +34,7 @@ The last two features can help avoid having to configure Logback components prog
 
 For redirecting java.util.logging, you will need to add `jul-to-slf4j`. For redirecting Commons Logging, add `jcl-over-slf4j`.
 
-If you are using Spring Java configuration, do not set `<scope>runtime</scope>` in Maven for Logback dependencies (as is suggested elsewhere in this wiki).
+If you are using Spring Java configuration, do not set `<scope>runtime</scope>` in Maven for Logback dependencies.
 
 ### Starting Logback
 
@@ -153,5 +153,11 @@ The above xml configuration is equivalent to the following configuration class:
     }
 
 Note that the method `consoleAppender` has the same name as the appender defined in `logback.xml`.
+
+The example above demonstrates [double brace initialization](https://stackoverflow.com/questions/1958636/what-is-double-brace-initialization-in-java).
+
+If you have problems using a class which you've included in Maven, ensure that the dependency's scope is `compile` (the default) rather than `runtime`. Many examples in this wiki suggest using `runtime` scope, which only works for xml configuration.
+
+**WARNING: Ensure that you set the context of each Logback component.**
 
 **WARNING: Ensure that you set the `initMethod` and `destroyMethod` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately!**
