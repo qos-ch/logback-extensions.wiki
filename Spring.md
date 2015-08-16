@@ -34,6 +34,8 @@ The last two features can help avoid having to configure Logback components prog
 
 For redirecting java.util.logging, you will need to add `jul-to-slf4j`. For redirecting Commons Logging, add `jcl-over-slf4j`.
 
+If you are using Spring Java configuration, do not set `<scope>runtime</scope>` in Maven for Logback dependencies (as is suggested elsewhere in this wiki).
+
 ### Starting Logback
 
 #### Web Application
