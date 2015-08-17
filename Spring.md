@@ -127,37 +127,41 @@ The above xml configuration is equivalent to the following configuration class:
     @Configuration
     public class LogbackConfig 
     {
-          static public @Bean
+          @Bean public static
         ApplicationContextHolder applicationContextHolder() {
 
                 return new ApplicationContextHolder ();
             }
 
-          static public @Bean
+          @Bean public static
         LoggerContext loggerContext() {
 
                 return (LoggerContext) LoggerFactory.getILoggerFactory();
             }
 
-          static public @Bean (initMethod = "start", destroyMethod = "stop")
-        ConsoleAppender consoleAppender (LoggerContext ctx) {
+          @Bean (initMethod = "start", destroyMethod = "stop") public static
+        PatternLayoutEncoder encoder (LoggerContext ctx) {
 
-                return new ConsoleAppender() {{
-                    setContext (ctx);
-                    setEncoder (new PatternLayoutEncoder() {{
-                        setContext (ctx);
-                        setPattern ("%date %-5level [%thread] %logger{36} %m%n");
-                    }});
-                }};
+                PatternLayoutEncoder encoder = new PatternLayoutEncoder();
+                encoder.setContext (ctx);
+                encoder.setPattern ("%date %-5level [%thread] %logger{36} %m%n");
+                return encoder;
+            }
+
+          @Bean (initMethod = "start", destroyMethod = "stop") public static
+        ConsoleAppender consoleAppender (LoggerContext ctx, PatternLayoutEncoder encoder) {
+
+                ConsoleAppender appender = new ConsoleAppender();
+                appender.setContext (ctx);
+                appender.setEncoder (encoder);
+                return appender;
             }
     }
 
 Note that the method `consoleAppender` has the same name as the appender defined in `logback.xml`.
 
-The example above demonstrates [double brace initialization](https://stackoverflow.com/questions/1958636/what-is-double-brace-initialization-in-java).
-
 If you have problems using a class which you've included in Maven, ensure that the dependency's scope is `compile` (the default) rather than `runtime`. Many examples in this wiki suggest using `runtime` scope, which only works for xml configuration.
 
 **WARNING: Ensure that you set the context of each Logback component.**
 
-**WARNING: Ensure that you set the `initMethod` and `destroyMethod` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately!**
+**WARNING: Ensure that you set the `initMethod` and `destroyMethod` properties to `start` and `stop` respectively for relevant Logback components.  Most Logback components will not function correctly unless they are started and stopped appropriately! This usually necessitates making each Logback component its own Spring component.**
