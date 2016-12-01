@@ -28,7 +28,7 @@ The last two features can help avoid having to configure Logback components prog
     &nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;<em>version</em>&lt;/version&gt;
 &lt;/dependency&gt;</pre></td>
     <td>logback-ext-spring is compiled against Spring 3.1.1 or later.<br />
-    Current version: 0.1.2</td>
+    Current version: 0.1.4</td>
   </tr>
 </table>
 
