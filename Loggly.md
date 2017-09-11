@@ -139,7 +139,7 @@ If the LogglyBatchAppender saturates and discards log messages, the following wa
 |pattern            |String |Pattern used for Loggly log messages. Default value is: `%d{"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",UTC} %-5level [%thread] %logger: %m%n`|
 |proxyHost          |String |hostname of a proxy server. If blank, no proxy is used.|
 |proxyPort          |int    |port of a proxy server. Must be a valid int but is ignored if `proxyHost` is blank or null.|
-|jmxMonitoring      |       |boolean|Enable registration of a monitoring MBean named `ch.qos.logback:type=LogglyBatchAppender,name=LogglyBatchAppender@#hashcode#`. Default: `true`.|
+|jmxMonitoring      |boolean|Enable registration of a monitoring MBean named `ch.qos.logback:type=LogglyBatchAppender,name=LogglyBatchAppender@#hashcode#`. Default: `true`.|
 |maxNumberOfBuckets |int    |Max number of buckets of in the byte buffer. Default value: `8`.|
 |maxBucketSizeInKilobytes   |int    |Max size of each bucket. Default value: `1024` Kilobytes (1Mo).|
 |flushIntervalInSeconds     |int    |Interval of the buffer flush to Loggly API. Default value: `3`.|
