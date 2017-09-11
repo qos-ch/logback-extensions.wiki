@@ -118,7 +118,7 @@ Example config normalizing timestamps to UTC time:
                 <!-- prettyPrint is probably ok in dev, but usually not ideal in production: -->
                 <prettyPrint>false</prettyPrint>
             </jsonFormatter>
-            <timestampFormat>yyyy-MM-dd'T'HH:mm:ss.SSS'Z'</timestampFormat>
+            <timestampFormat>yyyy-MM-dd'T'HH:mm:ss.SSSZ</timestampFormat>
             <timestampFormatTimezoneId>UTC</timestampFormatTimezoneId>
         </layout>
     </appender>
