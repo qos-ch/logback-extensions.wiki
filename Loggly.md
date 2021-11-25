@@ -135,7 +135,7 @@ If the LogglyBatchAppender saturates and discards log messages, the following wa
 |Property Name      |Type    |Description|
 |-------------------|--------|-----------|
 |inputKey           |String |Loggly input key. Either `inputKey` or `endpointUrl` is required. Sample: `12345678-90ab-cdef-1234-567890abcdef`|
-|endpointUrl        |String |Loggly HTTP API endpoint URL. Either `inputKey` or `endpointUrl` is required. By specifying endpointUrl, the user has the option of turning HTTPS on or off for debugging purposes. Otherwise, the plugin will default to sending logs via HTTPS.<br><br>Sample: `https://logs.loggly.com/inputs/12345678-90ab-cdef-1234-567890abcdef`|
+|endpointUrl        |String |Loggly HTTP API endpoint URL. Either `inputKey` or `endpointUrl` is required. By specifying endpointUrl, the user has the option of turning HTTPS on or off for debugging purposes. Otherwise, the plugin will default to sending logs via HTTPS.<br><br>Sample: `https://logs.loggly.com/bulk/12345678-90ab-cdef-1234-567890abcdef`|
 |pattern            |String |Pattern used for Loggly log messages. Default value is: `%d{"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",UTC} %-5level [%thread] %logger: %m%n`|
 |proxyHost          |String |hostname of a proxy server. If blank, no proxy is used.|
 |proxyPort          |int    |port of a proxy server. Must be a valid int but is ignored if `proxyHost` is blank or null.|
