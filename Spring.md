@@ -55,6 +55,13 @@ If you want to specify the `logback.xml` config file in a location other than th
         <param-value>/WEB-INF/logback-${os.name}.xml</param-value>
     </context-param>
 
+NOTE: If we take the logback.xml from somewhere else in the system, use `file:` prefix.
+
+    <context-param>
+        <param-name>logbackConfigLocation</param-name>
+        <param-value>file:/home/john/configs/logback-${os.name}.xml</param-value>
+    </context-param>
+
 #### Stand-alone Application
 
 If `logback.xml` is in one of its standard locations, nothing needs to be done. To specify its location programmatically, call `LogbackConfigurer.initLogging(String location)` before starting Spring. The parameter is a Spring [resource path](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/resources.html) and can use [system property](https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html) placeholders.
